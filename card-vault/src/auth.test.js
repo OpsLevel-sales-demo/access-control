@@ -5,6 +5,12 @@ describe('getGreetingName', () => {
   it('returns the first name', () => {
     expect(getGreetingName({ name: 'Ada Lovelace' })).toBe('Ada');
   });
+
+  it('falls back when the user has no name', () => {
+    expect(getGreetingName({ id: 'u_2' })).toBe('User');
+    expect(getGreetingName({ name: '  ' })).toBe('User');
+    expect(getGreetingName(undefined)).toBe('User');
+  });
 });
 
 describe('signIn', () => {
@@ -12,5 +18,11 @@ describe('signIn', () => {
     const requestSignIn = async () => ({ token: 't', user: { id: 'u_1', name: 'Ada Lovelace' } });
     const result = await signIn('password', { requestSignIn });
     expect(result.greeting).toBe('Ada');
+  });
+
+  it('signs in a user without a name (SSO)', async () => {
+    const requestSignIn = async () => ({ token: 't', user: { id: 'u_2' } });
+    const result = await signIn('sso', { requestSignIn });
+    expect(result.greeting).toBe('User');
   });
 });
