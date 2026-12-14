@@ -16,10 +16,15 @@ export function getSession() {
 }
 
 // Returns the user's first name, e.g. "Ada" for "Ada Lovelace".
-// Assumes every user has a `name` field.
+// Falls back to the email local part, then "there", when `name` is missing.
 export function getGreetingName(user) {
-  const firstName = user.name.split(' ')[0];
-  return firstName.trim();
+  if (typeof user?.name === 'string' && user.name.trim()) {
+    return user.name.trim().split(' ')[0];
+  }
+  if (typeof user?.email === 'string' && user.email.split('@')[0].trim()) {
+    return user.email.split('@')[0].trim();
+  }
+  return 'there';
 }
 
 // Signs the user in and returns the profile plus the greeting name.
