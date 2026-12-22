@@ -16,10 +16,10 @@ export function getSession() {
 }
 
 // Returns the user's first name, e.g. "Ada" for "Ada Lovelace".
-// Assumes every user has a `name` field.
+// Falls back to "friend" when the user has no usable `name`.
 export function getGreetingName(user) {
-  const firstName = user.name.split(' ')[0];
-  return firstName.trim();
+  const firstName = typeof user?.name === 'string' ? user.name.trim().split(/\s+/)[0] : '';
+  return firstName || 'friend';
 }
 
 // Signs the user in and returns the profile plus the greeting name.
